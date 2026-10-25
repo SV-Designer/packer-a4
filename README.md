@@ -1,4 +1,4 @@
-# claude-packer-a4
+# packer-a4
 
 A4 宣傳物每季套版的 Claude Code skill：讀需求信 → Notion 開需求卡（選配）→ 下載素材 → Figma 套版換圖換字換色 → 輸出 4x JPG。
 
@@ -28,10 +28,10 @@ Figma（含 `use_figma`／`upload_assets`／`get_screenshot`）必要；Notion�
 ## 安裝
 
 ```bash
-git clone <this repo> ~/.claude/skills/claude-packer-a4
+git clone <this repo> ~/.claude/skills/packer-a4
 ```
 
-再照 `SKILL.md` 開頭建立 `~/.config/claude-packer-a4/env`。
+再照 `SKILL.md` 開頭建立 `~/.config/packer-a4/env`。
 
 ## scripts/ 內容
 

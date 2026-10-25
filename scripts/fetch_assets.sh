@@ -10,7 +10,7 @@
 #   $DELIVERY_DIR/素材暫存/{素材夾}/原圖/       原檔
 #   $DELIVERY_DIR/素材暫存/{素材夾}/_上傳用/    {n}_photo.jpg（長邊 1800）、{n}_cover.jpg（長邊 900）
 #   $DELIVERY_DIR/素材暫存/{素材夾}/清單.md     配對結果
-#   DELIVERY_DIR 讀 ~/.config/claude-packer-a4/env（路徑不寫死＝去識別化）
+#   DELIVERY_DIR 讀 ~/.config/packer-a4/env（路徑不寫死＝去識別化）
 #
 # 配對規則（2026Q4 實測 Seafile 檔名）：「{藝人}_藝人照片.{jpg|png}」「{藝人}_{作品}_專輯封面.jpg」
 #   配不到 → 大聲報錯、退出碼 1，請人工核對檔名，🚫 不要自己猜。
@@ -21,7 +21,7 @@ set -u
 D="${1:?請給素材夾名（年Q季），例：2026Q4}"
 TOK="${2:?請給 Seafile token}"
 ORDER="${3:?請給順序.txt 路徑}"
-CONF="$HOME/.config/claude-packer-a4/env"
+CONF="$HOME/.config/packer-a4/env"
 [ -f "$CONF" ] && . "$CONF"
 if [ -z "${DELIVERY_DIR:-}" ]; then
   echo "  [!] 找不到 DELIVERY_DIR（${CONF}）→ 先跑 skill 第 ① 步設定交付位置"; exit 1

@@ -1,5 +1,5 @@
 ---
-name: claude-packer-a4
+name: packer-a4
 description: >
   店面 A4 宣傳物每季套版全流程：讀需求信（使用者貼上優先，打「抓信」才用 Gmail）→ Notion 開卡（選配，
   首次使用時問；只填內文）→ 素材下載 → Figma 開新 page、用模版副本換 4 組藝人照／封面／文字＋配色 →
@@ -16,8 +16,8 @@ description: >
 原始版本含公司內部真值（Figma 檔、Notion 資料庫、素材主機、路徑）。本版全部改讀環境變數，**第一次用之前**：
 
 ```bash
-mkdir -p ~/.config/claude-packer-a4
-cat > ~/.config/claude-packer-a4/env <<'EOF'
+mkdir -p ~/.config/packer-a4
+cat > ~/.config/packer-a4/env <<'EOF'
 DELIVERY_DIR="<成品交付夾絕對路徑，例 ~/Documents/A4文宣>"
 REFERENCE_DIR="<配色參考圖資料夾絕對路徑，沒有就留空，跳過取樣>"
 FIGMA_FILE_KEY="<你的 Figma 檔 key>"
@@ -66,12 +66,12 @@ EOF
 - 測完收尾（刪除前先問）：刪 Figma 測試 page、刪測試素材暫存夾、刪測試交付夾；Notion 測試卡（若有開）**請使用者手動封存**
 
 ### ① 開工檢查：MCP（每次都查）＋交付位置／要不要開 Notion 卡（只有首次問）
-**先讀 `~/.config/claude-packer-a4/env`**：有這個檔就跳過「首次問」，直接照 `USE_NOTION` 的值決定要不要查 Notion。
+**先讀 `~/.config/packer-a4/env`**：有這個檔就跳過「首次問」，直接照 `USE_NOTION` 的值決定要不要查 Notion。
 
 **首次（沒有這個 env 檔）** → 先用 3–4 行白話說明這支 skill 會做哪幾步、哪裡會停下等他，再一次問：
 1. 交付檔要存哪？
 2. 要順便在 Notion 開需求卡嗎？（只是存檔紀錄，不影響套版本身）
-→ 都確認完，把值寫進 `~/.config/claude-packer-a4/env`（見上方安裝段），並 `mkdir -p` 交付資料夾
+→ 都確認完，把值寫進 `~/.config/packer-a4/env`（見上方安裝段），並 `mkdir -p` 交付資料夾
 - 使用者之後想改主意 → 直接改這個 env 檔，不用整支重跑
 
 **MCP 檢查（每次都跑，第一個動作）**：`claude mcp list 2>/dev/null | grep -i -E 'gmail|notion|figma'`
