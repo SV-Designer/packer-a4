@@ -1,3 +1,6 @@
 backups/
 *.bak-*
 .DS_Store
+
+# 維護筆記只給本機 Claude 讀，含真實路徑，永不進版控
+/CLAUDE.md
