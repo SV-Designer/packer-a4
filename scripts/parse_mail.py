@@ -25,6 +25,8 @@ PASTED = "--pasted" in sys.argv
 
 def parse(text):
     t = text.replace("\r", "")
+    # Gmail 純文字會把粗體寫成 *春季* → 拿掉成對的星號（只去緊貼文字的，行首「* 」清單符號不動）
+    t = re.sub(r"\*(?=\S)([^*\n]+?)(?<=\S)\*", r"\1", t)
     # 引用回覆（> 開頭）會重複一次內容，只看非引用行
     lines = [l for l in t.split("\n") if not l.lstrip().startswith(">")]
     body = "\n".join(lines)

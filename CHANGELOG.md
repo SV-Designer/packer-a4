@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.2.0] - 2026-12-26
+
+### Added
+- 做圖改成自動填網站 [Packer maker](https://sv-designer.github.io/packermaker/)：Claude 把信件的圖文填進去、出圖、存製作檔。為什麼改：Figma MCP 有呼叫額度，調幾次就用完；網站不耗額度，自己也能接著調。
+- 初稿好了自動開一個視窗、匯入製作檔，直接看、直接改，不用自己找檔案匯入。
+- 名稱太長會自動縮小，不會卡住出不了圖。
+
+### Changed
+- Figma 套版改成備用，說「用 Figma 做」才走，步驟搬到 `references/figma-flow.md`；`FIGMA_FILE_KEY` 變成選填。
+- Notion 的 `claude.ai Notion`、`notion` 兩種連線，任一條接上就能開卡。
+- 裁完藝人照要逐張放大檢查頭頂和下巴：縮圖看不出下巴被切到。
+
+### Fixed
+- 信裡的主題是粗體時，會抓成帶星號的字（例 `*春季*`）；現在會去掉星號。
+
+### 升級要做的事
+- 裝 Node.js 22 以上，跑一次 `npx -y playwright install chromium`（見 README〈做圖要裝的〉）。
+
 ## [0.1.1] - 2026-11-21
 
 ### Changed
