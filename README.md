@@ -14,7 +14,7 @@ A4 宣傳物每季套版的 Claude Code skill：讀需求信 → Notion 開需�
 | `REFERENCE_DIR` | 配色參考圖資料夾絕對路徑 | 選填（沒有就跳過取樣） |
 | `FIGMA_FILE_KEY` | 你的 Figma 檔 key | 選填（只有走 Figma 才需要） |
 | `NOTION_DATA_SOURCE_ID` | Notion 需求資料庫的 data_source_id | `USE_NOTION=true` 才需要 |
-| `SEAFILE_HOST` | 素材下載用的主機網域 | 選填（不設就用通用網域偵測） |
+| `SEAFILE_HOST` | 素材下載用的主機網域 | 用 Seafile 下載素材就必填 |
 | `USE_NOTION` | 要不要開 Notion 需求卡 | ✅（`true`/`false`） |
 
 ## 做圖要裝的（只裝一次，macOS）
